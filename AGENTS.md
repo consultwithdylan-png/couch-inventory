@@ -1,5 +1,7 @@
 # Couch Drops public website: instructions for AI assistants (ChatGPT/Codex, Claude, anyone)
 
+> **Big picture:** Dylan's HQ repo `consultwithdylan-png/dylan-hq` (private) has the cross-project handoff, registry and context. Read its `handoff.md` first if you can reach it, and update it when you finish.
+
 The public inventory website for **Dylan's Couch Drops**, a couch reselling business in Columbus, GA / Phenix City / Fort Benning. Customers browse available couches, open a couch to see photos, video and details, read reviews, and book a warehouse visit. Dylan isn't a developer and edits from his phone, so keep explanations plain and short.
 
 - Live: https://couch-inventory.pages.dev
