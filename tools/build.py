@@ -148,7 +148,7 @@ for f in sorted((SRC / "pages").glob("*.html")):
     if meta.get("jsonld") == "business":
         extra.append(LOCAL_BUSINESS)
     if meta.get("jsonld") == "removal":
-        extra.append({"@context": "https://schema.org", "@type": "Service", "serviceType": "Free couch removal and furniture pickup",
+        extra.append({"@context": "https://schema.org", "@type": "Service", "serviceType": "Free couch removal and furniture donation pickup",
                       "provider": LOCAL_BUSINESS, "areaServed": meta.get("area", "Columbus, GA"), "url": DOMAIN + meta["path"]})
     if meta.get("faq"):
         qs = re.findall(r"<details><summary>(.*?)</summary><div>(.*?)</div></details>", body, re.S)
