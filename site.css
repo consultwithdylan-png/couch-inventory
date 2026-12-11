@@ -214,3 +214,5 @@ footer .bottom{text-align:center;margin-top:28px;font-size:12.5px}
 @media (min-width:861px) and (max-width:1100px){.nav .links a.cta{font-size:0}.nav .links a.cta::after{content:"Call";font-size:16px}}
 @media (max-width:860px){.hero .logo-big{max-width:170px}.nav .brand{font-size:21px}.nav .brand img{height:40px;width:40px}}
 @media (max-width:520px){.kicker::before,.kicker::after{display:none}.kicker{font-size:14px;letter-spacing:.16em;text-align:center}}
+.hero .logo-big{height:auto}
+@media (max-width:860px){.hero .logo-big{max-width:120px}.hero{padding-top:18px}.hero h1{font-size:40px}.hero .boxtag{font-size:13px;padding:6px 10px;margin-bottom:12px}}
