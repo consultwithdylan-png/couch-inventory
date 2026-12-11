@@ -1,3 +1,5 @@
-# Couch Drops: public website
+# Dylan's Couch Drops: public website
 
-https://couch-inventory.pages.dev. See AGENTS.md for how it works.
+dylanscouchdrops.com (also https://couch-inventory.pages.dev). Live inventory from the admin app, brand-new pre-order couches, and the free couch removal pages.
+
+Edit `src/`, run `python3 tools/build.py`, commit. Full details in AGENTS.md.
