@@ -1,0 +1,25 @@
+{
+  "domain": "https://dylanscouchdrops.com",
+  "phone": "(706) 365-0325",
+  "phone_e164": "+17063650325",
+  "email": "dylanscouchdrops@gmail.com",
+  "legal_name": "Dylan's Couch Drops LLC",
+  "address": "3005 Newsome Road, Unit C2, Phenix City, AL 36870",
+  "street": "3005 Newsome Road, Unit C2",
+  "city": "Phenix City",
+  "region": "AL",
+  "zip": "36870",
+  "gtm": "GTM-M8934FG6",
+  "facebook_group": "https://www.facebook.com/groups/740455564226213/",
+  "booking_url": "https://api.leadconnectorhq.com/widget/bookings/showingatdylans",
+  "removal_form_id": "73oKcV95g0h5SUPBVUGH",
+  "inventory_csv": "https://couch-drops.consultwithdylan.workers.dev/public/live.csv?v=1",
+  "admin_base": "https://couch-drops.consultwithdylan.workers.dev",
+  "nav": [
+    ["Inventory", "/#inventory"],
+    ["Brand New", "/collections/all"],
+    ["Free Removal", "/pages/free-furniture-removal-service-columbus"],
+    ["FAQ", "/pages/frequently-asked-questions"],
+    ["Contact", "/pages/contact"]
+  ]
+}

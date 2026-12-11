@@ -1,0 +1,98 @@
+<!--meta {"path":"/","title":"Dylan's Couch Drops | Quality Used Couches & Free Couch Removal in Columbus, GA","desc":"Shop quality used and brand-new couches without the outrageous price tag in Columbus, GA, Phenix City and Fort Benning. Free couch removal and furniture donation pickup.","jsonld":"business","script":"home.js"}-->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="boxtag">Columbus, GA · Phenix City · Fort Benning</div>
+      <h1>Shop Quality Couches <span class="grad">WITHOUT</span> The Outrageous Price Tag!</h1>
+      <p class="sub">Quality secondhand couches, refreshed and ready for a new living room. Browse what's in stock right now. New pieces drop all the time.</p>
+      <div class="cta-row">
+        <a class="btn" href="#inventory">Browse Inventory</a>
+        <a class="btn ghost" href="/pages/free-furniture-removal-service-columbus">Free Couch Removal</a>
+      </div>
+    </div>
+    <img class="logo-big" src="/logo-web.png" alt="Dylan's Couch Drops" width="400" height="400">
+  </div>
+</header>
+
+<section class="slide" id="inventory">
+  <div class="wrap">
+    <div class="kicker">★ In stock now ★</div>
+    <h2 class="center">Current Inventory</h2>
+    <div class="filter-bar">
+      <div class="count" id="resultCount">Loading inventory…</div>
+      <div class="chips">
+        <button class="chip active" data-filter="available">Available</button>
+        <button class="chip" data-filter="all">Show all</button>
+      </div>
+    </div>
+    <div id="grid" class="cards"></div>
+    <div id="emptyState" class="empty-state" style="display:none">No couches match that filter right now. Check back soon.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap">
+    <div class="kicker">★ Brand new · pre-order ★</div>
+    <h2 class="center">Brand-New Couches &amp; Sectionals</h2>
+    <p class="center muted" style="max-width:640px;margin:0 auto">Want something nobody's ever sat on? These brand-new pieces are on pre-order. Text or call to reserve yours.</p>
+    <div class="cards">{{featured_cards}}</div>
+    <p class="center" style="margin-top:28px"><a class="btn" href="/collections/all">Shop all brand-new couches</a></p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap">
+    <div class="kicker">★ Free couch removal ★</div>
+    <h2 class="center">Getting Rid Of A Couch? <span class="grad">We'll Haul It Free.</span></h2>
+    <p class="center muted" style="max-width:680px;margin:0 auto 30px">Requesting a pickup only takes 20 seconds and we'll respond within 24 hours. Gently used couches, sectionals and dining tables are picked up for free, and a portion of every pickup goes to military families in Columbus, GA.</p>
+    <div class="grid3">
+      <div class="panel step"><div class="n">01</div><h3>Request</h3><p>Fill out the form with details on the furniture you'd like removed.</p></div>
+      <div class="panel step"><div class="n">02</div><h3>Schedule</h3><p>Once your request is received, we'll follow up to schedule your removal.</p></div>
+      <div class="panel step"><div class="n">03</div><h3>Remove</h3><p>On the scheduled day we swing by and remove it from your home for FREE*.</p></div>
+    </div>
+    <p class="center" style="margin-top:28px"><a class="btn" href="/pages/free-furniture-removal-service-columbus">Request a free pickup</a></p>
+    <p class="center note">*Free pickup is for furniture with minor wear and tear. <a href="/pages/free-furniture-removal-service-columbus#fees">See what qualifies</a>.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="wrap grid2" style="align-items:center">
+    <div>
+      <div class="kicker" style="justify-content:flex-start">★ Proudly serving my local community ★</div>
+      <h2>Hi, I'm Dylan 👋</h2>
+      <p class="muted">Dylan's Couch Drops is a small business in Columbus, Georgia that has helped over 1,000 military families source quality furniture. My mission is to help families in the Chattahoochee Valley get quality couches at an affordable cost.</p>
+      <p class="muted">My average sectional only lasts 24–48 hours, so the best way to get first dibs on new drops (plus group-only discounts) is my Facebook group.</p>
+      <div class="cta-row"><a class="btn" href="{{facebook_group}}" target="_blank" rel="noopener">Join the Facebook group</a></div>
+    </div>
+    <div class="panel lit">
+      <h3>Why families buy from Dylan</h3>
+      <ul class="checks">
+        <li>Quality couches, refreshed and ready to go</li>
+        <li>Prices way below the big furniture stores</li>
+        <li>$100 flat delivery to Columbus, Phenix City, Smiths Station or Fort Benning</li>
+        <li>Zelle, Cash App or Apple Pay</li>
+        <li>Over 1,000 families served</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="reviewsSection" style="display:none">
+  <div class="wrap center">
+    <div class="kicker">★ What families are saying ★</div>
+    <h2>Over 1,000 Families Served</h2>
+    <div class="review-carousel" id="reviewCarousel"></div>
+    <div class="review-dots" id="reviewDots"></div>
+  </div>
+</section>
+
+<section class="slide" id="book">
+  <div class="wrap center">
+    <div class="kicker">★ See it in person ★</div>
+    <h2>Want To See One In Person?</h2>
+    <p class="muted" style="max-width:560px;margin:0 auto 24px">Book a time to swing by the warehouse and check out the couches yourself before you commit.</p>
+    <a class="btn" href="/pages/schedule-a-showing">Book a visit</a>
+  </div>
+</section>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>

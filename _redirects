@@ -1,0 +1,20 @@
+# Old Shopify addresses -> new site (301 = permanent, keeps Google rankings)
+/collections                    /collections/all     301
+/collections/frontpage          /collections/all     301
+/collections/all/*              /collections/all     301
+/collections/:c/products/:p     /products/:p         301
+/products                       /collections/all     301
+/blogs                          /                    301
+/blogs/*                        /                    301
+/cart                           /collections/all     302
+/cart/*                         /collections/all     302
+/checkout                       /collections/all     302
+/checkouts/*                    /collections/all     302
+/account                        /                    302
+/account/*                      /                    302
+/customer_authentication/*      /                    302
+/search                         /                    302
+/pages/frequently-asked-questions-1  /pages/frequently-asked-questions 301
+/policies/shipping-policy       /pages/frequently-asked-questions 301
+# Old inventory link people may have saved
+/inventory                      /#inventory          301
