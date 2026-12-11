@@ -1,8 +1,8 @@
 # Old Shopify addresses -> new site (301 = permanent, keeps Google rankings)
+/collections/:c/products/:p     /products/:p         301
 /collections                    /collections/all     301
 /collections/frontpage          /collections/all     301
 /collections/all/*              /collections/all     301
-/collections/:c/products/:p     /products/:p         301
 /products                       /collections/all     301
 /blogs                          /                    301
 /blogs/*                        /                    301
