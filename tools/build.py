@@ -5,6 +5,7 @@ Edit the sources, then run:  python3 tools/build.py   and commit everything.
   src/site.json        phone, email, links, nav (used on every page)
   src/pages/*.html     one file per page. First line is a <!--meta {...}--> block
   src/products.json    the brand-new / pre-order couches (one product page each)
+  src/archived_products.json  couches taken off the site; not loaded, never published
 Never hand-edit the generated .html files in the repo root, pages/, products/,
 collections/ or policies/; the next build overwrites them.
 """
@@ -13,7 +14,7 @@ import json, html, re, pathlib, datetime
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 S = json.loads((SRC / "site.json").read_text())
-PRODUCTS = json.loads((SRC / "products.json").read_text())
+PRODUCTS = json.loads((SRC / "products.json").read_text())  # do not load src/archived_products.json
 TOWNS = json.loads((SRC / "towns.json").read_text())  # free couch removal town pages (src/town-template.html)
 DOMAIN = S["domain"]
 esc = html.escape
