@@ -125,7 +125,7 @@ LOCAL_BUSINESS = {
     "url": DOMAIN + "/", "telephone": S["phone_e164"], "email": S["email"], "image": DOMAIN + "/logo-360.png",
     "address": {"@type": "PostalAddress", "streetAddress": S["street"], "addressLocality": S["city"],
                 "addressRegion": S["region"], "postalCode": S["zip"], "addressCountry": "US"},
-    "areaServed": ["Columbus, GA", "Phenix City, AL", "Fort Benning, GA", "Smiths Station, AL", "Atlanta, GA"],
+    "areaServed": ["Columbus, GA", "Phenix City, AL", "Fort Benning, GA", "Smiths Station, AL", "LaGrange, GA", "Newnan, GA", "Atlanta, GA"],
     "sameAs": [S["facebook_group"]],
 }
 
