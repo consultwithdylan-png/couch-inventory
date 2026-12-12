@@ -145,7 +145,7 @@ def card(p):
 
 
 avail = [p for p in PRODUCTS if p["available"]] + [p for p in PRODUCTS if not p["available"]]
-FEATURED = "\n".join(card(p) for p in avail[:4])  # {{featured_cards}} on the homepage
+FEATURED = "\n".join(card(p) for p in PRODUCTS if p["available"])  # {{featured_cards}}: every available pre-order couch, top of homepage
 
 # ---------- content pages ----------
 for f in sorted((SRC / "pages").glob("*.html")):
