@@ -18,3 +18,13 @@
 /policies/shipping-policy       /pages/frequently-asked-questions 301
 # Old inventory link people may have saved
 /inventory                      /#inventory          301
+# Out of stock at Lacey. The product pages are gone; send the old addresses to the brand-new collection.
+/products/libby-6pc-sectional-laf-chaise-charcoal  /collections/all  301
+/products/zack-double-chaise-sectional-black  /collections/all  301
+/products/percy-chocolate-sofa-and-loveseat  /collections/all  301
+/products/copy-percy-chocolate-sofa-and-loveseat  /collections/all  301
+/products/marcus-reclining-sofa-loveseat-and-chair  /collections/all  301
+/products/kama-brown-big-fluffy-sectional  /collections/all  301
+/products/javis-dark-grey-corner-sectional  /collections/all  301
+/products/melon-navy-sectional  /collections/all  301
+/products/max-reclining-sofa-loveseat-and-chair-trend-fluffy-black-corduroy-fabric  /collections/all  301
