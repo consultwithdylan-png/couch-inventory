@@ -15,6 +15,8 @@ const OUT_OF_STOCK = new Set([
   "javis-dark-grey-corner-sectional",
   "melon-navy-sectional",
   "max-reclining-sofa-loveseat-and-chair-trend-fluffy-black-corduroy-fabric",
+  "libby-6pc-modular-sectional-with-reversible-chaise-very-light-grey",
+  "libby-option-6-light-gray",
 ]);
 
 export async function onRequest({ params, request, next }) {
