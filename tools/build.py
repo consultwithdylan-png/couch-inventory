@@ -79,7 +79,11 @@ def page(path, title, desc, body, *, jsonld=None, canonical=None, noindex=False,
     <div>
       <h4>Help</h4>
       <a href="/pages/free-furniture-removal-service-columbus">Free couch removal: Columbus</a>
+      <a href="/pages/free-couch-removal-phenix-city-al">Free couch removal: Phenix City</a>
+      <a href="/pages/free-couch-removal-fort-benning">Free couch removal: Fort Benning</a>
+      <a href="/pages/free-couch-removal-smiths-station-al">Free couch removal: Smiths Station</a>
       <a href="/pages/free-furniture-removal-service-atlanta">Free couch removal: Atlanta</a>
+      <a href="/pages/how-to-get-rid-of-a-couch-columbus-ga">How to get rid of a couch</a>
       <a href="/pages/frequently-asked-questions">FAQ</a>
       <a href="/pages/contact">Contact</a>
       <a href="tel:{S['phone_e164']}">{S['phone']}</a>
@@ -106,8 +110,9 @@ def write(path, content):
 
 def fill(text):
     text = text.replace("{{featured_cards}}", FEATURED)
-    for part in (SRC / "parts").glob("*.html"):  # {{removal}}, {{form}} ... reusable blocks in src/parts/
-        text = text.replace("{{" + part.stem + "}}", part.read_text())
+    for _ in range(2):  # parts can include other parts
+        for part in (SRC / "parts").glob("*.html"):  # {{removal}}, {{form}}, {{qualify}}, {{areas}} ... reusable blocks in src/parts/
+            text = text.replace("{{" + part.stem + "}}", part.read_text())
     text = text.replace("{{form}}", (SRC / "parts" / "form.html").read_text())
     for k, v in S.items():
         if isinstance(v, str):
