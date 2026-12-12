@@ -14,6 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 S = json.loads((SRC / "site.json").read_text())
 PRODUCTS = json.loads((SRC / "products.json").read_text())
+TOWNS = json.loads((SRC / "towns.json").read_text())  # free couch removal town pages (src/town-template.html)
 DOMAIN = S["domain"]
 esc = html.escape
 written = []
@@ -114,6 +115,9 @@ def fill(text):
         for part in (SRC / "parts").glob("*.html"):  # {{removal}}, {{form}}, {{qualify}}, {{areas}} ... reusable blocks in src/parts/
             text = text.replace("{{" + part.stem + "}}", part.read_text())
     text = text.replace("{{form}}", (SRC / "parts" / "form.html").read_text())
+    for region in ("columbus", "corridor", "atlanta"):
+        links = "".join(f'<a class="btn sm ghost" href="/pages/free-couch-removal-{t['slug']}">{t['town']}</a>' for t in TOWNS if t["region"] == region)
+        text = text.replace("{{town_links_" + region + "}}", links)
     for k, v in S.items():
         if isinstance(v, str):
             text = text.replace("{{" + k + "}}", v)
@@ -215,6 +219,21 @@ for p in PRODUCTS:
     desc = (p["description"].replace("\n", " ")[:150] if p["description"] else p["title"])
     write(f"/products/{p['slug']}", page(f"/products/{p['slug']}", f"{p['title']} | Dylan's Couch Drops", desc, body,
           jsonld=[ld], og_image=p["images"][0], scripts=js))
+
+# ---------- town pages ----------
+TPL = (SRC / "town-template.html").read_text()
+for t in TOWNS:
+    body = TPL
+    for k, v in t.items():
+        body = body.replace("[[" + k + "]]", esc(v))
+    body = fill(fill(body))
+    path = f"/pages/free-couch-removal-{t['slug']}"
+    place = f"{t['town']}, {t['state']}"
+    ld = [{"@context": "https://schema.org", "@type": "Service", "serviceType": "Free couch removal and furniture donation pickup",
+           "provider": LOCAL_BUSINESS, "areaServed": place, "url": DOMAIN + path}]
+    write(path, page(path, f"Free Couch Removal in {place} | Dylan's Couch Drops",
+          f"Free couch removal and furniture donation pickup in {place}. Gently used couches and sectionals picked up free, no distance fees. Request in 20 seconds.",
+          body, jsonld=ld))
 
 # ---------- sitemap ----------
 today = datetime.date.today().isoformat()

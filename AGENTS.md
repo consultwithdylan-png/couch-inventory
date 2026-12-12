@@ -17,6 +17,7 @@ The public inventory website for **Dylan's Couch Drops**, a couch reselling busi
   - `src/pages/*.html`: one file per page. The first line is a `<!--meta {...}-->` block with the URL, title and Google description.
   - `src/parts/*.html`: reusable blocks, dropped in with `{{removal}}`, `{{form}}`.
   - `src/home.js`: live inventory + reviews script for the homepage.
+  - `src/towns.json` + `src/town-template.html`: the free couch removal town pages (`/pages/free-couch-removal-<slug>`). Add a town by adding one entry (slug, town, state, tag, region: columbus|corridor|atlanta, blurb, nearby). It's linked automatically in the Areas block.
   - `src/products.json`: the brand-new pre-order couches (imported from Shopify). Photos in `img/products/`.
 - `site.css`: shared styles. Same look as Couch Flipping Academy (`cfa-workshop/styles.css`): dark navy, electric blue, Bebas Neue headings, Barlow Condensed labels, Inter body.
 - `_redirects`: permanent redirects from old Shopify addresses. `functions/products/[slug].js` sends the old emoji product URLs to the new ones.
