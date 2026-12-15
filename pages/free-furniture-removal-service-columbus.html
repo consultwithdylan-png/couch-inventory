@@ -46,10 +46,93 @@
       <div class="panel step"><div class="n">03</div><h3>Remove</h3><p>On the scheduled day we will swing by and remove items from your home for FREE*.</p></div>
     </div>
     <p class="center note">*Free pick up is for furniture with minor wear and tear. See if your furniture qualifies by completing the form below.</p>
-    <div class="form-embed" id="request">
-<iframe src="https://api.leadconnectorhq.com/widget/form/73oKcV95g0h5SUPBVUGH" style="width:100%;height:100%;border:none;border-radius:3px;min-height:1843px" id="inline-73oKcV95g0h5SUPBVUGH" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Free Donation Pickup Request" data-height="1843" data-layout-iframe-id="inline-73oKcV95g0h5SUPBVUGH" data-form-id="73oKcV95g0h5SUPBVUGH" title="Free Donation Pickup Request"></iframe>
-<script src="https://link.msgsndr.com/js/form_embed.js"></script>
+    <div class="pform-wrap" id="request">
+<form class="pform panel" id="pickup-form" novalidate>
+  <h3 class="center">Free Pickup Service Request Form</h3>
+  <p class="center muted" style="margin-bottom:22px">Complete the following questions to request free pickup now</p>
+
+  <label for="pf-name">Full Name *</label>
+  <input id="pf-name" name="name" autocomplete="name" placeholder="Full Name" required>
+  <div class="pf-row">
+    <div><label for="pf-phone">Phone *</label><input id="pf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Phone" required></div>
+    <div><label for="pf-email">Email</label><input id="pf-email" name="email" type="email" autocomplete="email" placeholder="Email"></div>
+  </div>
+
+  <label for="pf-street">Street Address *</label>
+  <input id="pf-street" name="street" autocomplete="street-address" placeholder="Enter your full address" required>
+  <div class="pf-row pf-row3">
+    <div><label for="pf-city">City *</label><input id="pf-city" name="city" autocomplete="address-level2" placeholder="City" required></div>
+    <div><label for="pf-state">State</label><select id="pf-state" name="state" autocomplete="address-level1"><option>GA</option><option>AL</option></select></div>
+    <div><label for="pf-zip">ZIP</label><input id="pf-zip" name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="ZIP" maxlength="10"></div>
+  </div>
+
+  <fieldset>
+    <legend>What kind of item do you need removed? *</legend>
+    <div class="pf-checks">
+      <label class="pf-check"><input type="checkbox" name="items" value="Single Couch"> Single Couch</label>
+      <label class="pf-check"><input type="checkbox" name="items" value="Sectional"> Sectional</label>
+      <label class="pf-check"><input type="checkbox" name="items" value="Couch Set"> Couch Set</label>
+      <label class="pf-check"><input type="checkbox" name="items" value="Sleeper Couch"> Sleeper Couch</label>
+      <label class="pf-check"><input type="checkbox" name="items" value="Armchair or Recliner"> Armchair or Recliner</label>
+      <label class="pf-check"><input type="checkbox" name="items" value="Other"> Other</label>
+    </div>
+  </fieldset>
+
+  <label for="pf-desc">Description of items</label>
+  <textarea id="pf-desc" name="description" rows="2" placeholder="Briefly describe the item."></textarea>
+  <label for="pf-damage">Damage</label>
+  <textarea id="pf-damage" name="damage" rows="2" placeholder="Please describe any damage to this item."></textarea>
+  <label for="pf-date">What date are you wanting the couch picked up by?</label>
+  <input id="pf-date" name="pickup_by" type="date">
+
+  <label for="pf-photos">Please add a picture of the item you would like picked up (or you can text pictures to (706) 365-0325)</label>
+  <label class="pf-drop" for="pf-photos"><span id="pf-photo-txt">📷 Tap to add photos (up to 6)</span></label>
+  <input id="pf-photos" type="file" accept="image/*" multiple hidden>
+  <div class="pf-thumbs" id="pf-thumbs"></div>
+
+  <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
+  <label class="pf-check pf-consent"><input type="checkbox" name="consent" value="yes" required> <span>I agree to <a href="/policies/privacy-policy" target="_blank">terms &amp; conditions</a> provided by the company. By providing my phone number, I agree to receive text messages from the business.</span></label>
+
+  <p class="pf-err" id="pf-err" role="alert" hidden></p>
+  <button class="btn block" type="submit" id="pf-submit">Click Here To Submit &amp; Find Out If You Qualify For FREE Removal!</button>
+  <p class="center note" style="margin:14px 0 0">Call or text us if you are unable to fill out the form or have additional questions! <a href="tel:+17063650325">(706) 365-0325</a></p>
+</form>
 </div>
+<script>
+(function(){
+  var F=document.getElementById('pickup-form'); if(!F||F.dataset.ready) return; F.dataset.ready='1';
+  var API='https://couch-drops.consultwithdylan.workers.dev/public/pickup', THANKS='/pages/furnitureremovalsubmissionthankyoupage';
+  var input=document.getElementById('pf-photos'), thumbs=document.getElementById('pf-thumbs'), err=document.getElementById('pf-err'), btn=document.getElementById('pf-submit');
+  var photos=[]; var BTN=btn.innerHTML;
+  // Shrink each photo in the phone before upload (1600px JPEG): faster on cell data, and iPhone HEIC becomes JPEG.
+  function shrink(file){return new Promise(function(ok){
+    var url=URL.createObjectURL(file), im=new Image();
+    im.onload=function(){var s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(function(b){ok(b||file)},'image/jpeg',0.82)};
+    im.onerror=function(){URL.revokeObjectURL(url);ok(file.size<8e6?file:null)};im.src=url;});}
+  function draw(){thumbs.innerHTML='';photos.forEach(function(b,i){var d=document.createElement('div');d.className='pf-thumb';
+    d.innerHTML='<img alt=""><button type="button" aria-label="Remove photo">×</button>';d.querySelector('img').src=URL.createObjectURL(b);
+    d.querySelector('button').onclick=function(){photos.splice(i,1);draw()};thumbs.appendChild(d)});
+    document.getElementById('pf-photo-txt').textContent=photos.length?'📷 Add more photos ('+photos.length+'/6)':'📷 Tap to add photos (up to 6)';}
+  input.onchange=function(){var fs=[].slice.call(input.files).slice(0,6-photos.length);input.value='';
+    Promise.all(fs.map(shrink)).then(function(bs){bs.forEach(function(b){if(b)photos.push(b)});draw()});};
+  function fail(m){err.innerHTML=m;err.hidden=false;btn.disabled=false;btn.innerHTML=BTN;err.scrollIntoView({behavior:'smooth',block:'center'});}
+  F.onsubmit=function(e){e.preventDefault();err.hidden=true;
+    var v=function(n){return (F.elements[n].value||'').trim()}, miss=[];
+    if(!v('name'))miss.push('your name'); if(v('phone').replace(/\D/g,'').length<10)miss.push('a phone number');
+    if(!v('street')||!v('city'))miss.push('the pickup address'); if(!F.querySelector('[name=items]:checked'))miss.push('what needs picking up');
+    if(miss.length) return fail('Please add '+miss.join(', ')+'.');
+    if(!F.elements.consent.checked) return fail('Please check the box to agree to the terms.');
+    var fd=new FormData(F); fd.append('page',location.pathname); var q=new URLSearchParams(location.search), rf=''; try{rf=document.referrer?new URL(document.referrer).hostname:''}catch(_){} if(rf===location.hostname)rf=''; fd.append('ref',[q.get('utm_source')||q.get('gclid')&&'google ads'||q.get('fbclid')&&'facebook'||rf,q.get('utm_campaign')].filter(Boolean).join(' / ')); photos.forEach(function(b,i){fd.append('photo',b,'photo'+(i+1)+'.jpg')});
+    btn.disabled=true; btn.textContent=photos.length?'Sending photos…':'Sending…';
+    fetch(API,{method:'POST',body:fd}).then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){
+      if(!j.ok) return fail((j.error||'Something went wrong.')+' You can also call or text <a href="tel:+17063650325">(706) 365-0325</a>.');
+      (window.dataLayer=window.dataLayer||[]).push({event:'pickup_request_submitted',pickup_items:fd.getAll('items').join(', ')});
+      setTimeout(function(){location.href=THANKS},300);
+    }).catch(function(){fail('Could not send. Check your connection and try again, or call or text <a href="tel:+17063650325">(706) 365-0325</a>.')});
+  };
+})();
+</script>
 
   </div>
 </section>
