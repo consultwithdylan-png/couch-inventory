@@ -35,7 +35,7 @@ To change what data exists (new fields, prices, statuses), change the admin app 
 
 ## dylanscouchdrops.com (SEO: read before changing URLs)
 - The site took over dylanscouchdrops.com from Shopify. Google traffic comes mostly from the free removal pages, so **never rename or delete these URLs**: `/pages/free-furniture-removal-service-columbus`, `/pages/free-furniture-removal-service-atlanta`, `/pages/freecouchremoval`, `/products/<slug>`, `/collections/all`. If a page has to go, add a 301 in `_redirects`.
-- The removal request form is a LeadConnector (GHL) form embed (`removal_form_id` in `src/site.json`). It redirects to `/pages/furnitureremovalsubmissionthankyoupage` after submit; keep that page.
+- The removal request form is our own form (`src/parts/form.html`, styles at the end of `site.css`). It posts to the admin app's `/public/pickup` (repo `couch-drops-fast`), which saves the request (Pickups page in the app), alerts Dylan, and forwards it to GHL through an Inbound Webhook workflow. Photos are shrunk in the browser first. After submit it goes to `/pages/furnitureremovalsubmissionthankyoupage` and pushes GTM event `pickup_request_submitted`; keep that page. The old GHL form id is still `removal_form_id` in `src/site.json` (unused) in case it's needed back.
 - No online checkout. Pre-order couches use "Text Dylan to reserve" / Call buttons.
 - Google Tag Manager `GTM-M8934FG6` (same container as Shopify) is on every page.
 
