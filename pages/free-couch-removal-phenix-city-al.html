@@ -123,7 +123,7 @@
     if(!v('street')||!v('city'))miss.push('the pickup address'); if(!F.querySelector('[name=items]:checked'))miss.push('what needs picking up');
     if(miss.length) return fail('Please add '+miss.join(', ')+'.');
     if(!F.elements.consent.checked) return fail('Please check the box to agree to the terms.');
-    var fd=new FormData(F); fd.append('page',location.pathname); photos.forEach(function(b,i){fd.append('photo',b,'photo'+(i+1)+'.jpg')});
+    var fd=new FormData(F); fd.append('page',location.pathname); var q=new URLSearchParams(location.search), rf=''; try{rf=document.referrer?new URL(document.referrer).hostname:''}catch(_){} if(rf===location.hostname)rf=''; fd.append('ref',[q.get('utm_source')||q.get('gclid')&&'google ads'||q.get('fbclid')&&'facebook'||rf,q.get('utm_campaign')].filter(Boolean).join(' / ')); photos.forEach(function(b,i){fd.append('photo',b,'photo'+(i+1)+'.jpg')});
     btn.disabled=true; btn.textContent=photos.length?'Sending photos…':'Sending…';
     fetch(API,{method:'POST',body:fd}).then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){
       if(!j.ok) return fail((j.error||'Something went wrong.')+' You can also call or text <a href="tel:+17063650325">(706) 365-0325</a>.');
