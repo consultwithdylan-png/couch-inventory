@@ -17,6 +17,7 @@ const OUT_OF_STOCK = new Set([
   "max-reclining-sofa-loveseat-and-chair-trend-fluffy-black-corduroy-fabric",
   "libby-6pc-modular-sectional-with-reversible-chaise-very-light-grey",
   "libby-option-6-light-gray",
+  "copy-christina-sectional-black",
 ]);
 
 export async function onRequest({ params, request, next }) {
