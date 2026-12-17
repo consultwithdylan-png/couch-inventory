@@ -18,6 +18,7 @@ const OUT_OF_STOCK = new Set([
   "libby-6pc-modular-sectional-with-reversible-chaise-very-light-grey",
   "libby-option-6-light-gray",
   "copy-christina-sectional-black",
+  "brand-new-large-galactic-charcoal-double-chaise-sectional",
 ]);
 
 export async function onRequest({ params, request, next }) {
