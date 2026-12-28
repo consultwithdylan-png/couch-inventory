@@ -20,7 +20,7 @@ const OUT_OF_STOCK = new Set([
   "copy-christina-sectional-black",
   "brand-new-large-galactic-charcoal-double-chaise-sectional",
   "desmond-sectional-black",
-  "christina-sectional-black",
+  "max-reclining-sofa-loveseat-and-chair-trend-fluffy-grey-corduroy-fabric",
 ]);
 
 export async function onRequest({ params, request, next }) {
