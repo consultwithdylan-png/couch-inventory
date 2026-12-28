@@ -21,6 +21,14 @@ const OUT_OF_STOCK = new Set([
   "brand-new-large-galactic-charcoal-double-chaise-sectional",
   "desmond-sectional-black",
   "max-reclining-sofa-loveseat-and-chair-trend-fluffy-grey-corduroy-fabric",
+  "christina-sectional-black",
+  "libby-option-1-black",
+  "libby-option-2-black",
+  "libby-option-5-black",
+  "libby-option-6-black",
+  "libby-option-7-black",
+  "libby-option-8-black",
+  "libby-option-9-black",
 ]);
 
 export async function onRequest({ params, request, next }) {
